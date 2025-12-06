@@ -1,0 +1,17 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16
+    container_name: qafiyah-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: qafiyah
+      POSTGRES_DB: qafiyah
+    ports:
+      - "5400:5432"
+    volumes:
+      - qafiyah-data:/var/lib/postgresql/data
+
+volumes:
+  qafiyah-data:
