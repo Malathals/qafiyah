@@ -12,6 +12,8 @@ services:
       - "5400:5432"
     volumes:
       - qafiyah-data:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+      - ../../.db_dumps:/backup:ro
 
 volumes:
   qafiyah-data:
